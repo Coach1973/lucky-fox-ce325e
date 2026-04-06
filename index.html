@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大台南南區影視宇宙：新手玩家速通攻略本</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; 
+            border-radius: 4px;
+        }
+
+        /* Neon Glow Effects */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        .neon-border {
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+        }
+        .ssr-glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #f59e0b, 0 0 20px #f59e0b; }
+            to { box-shadow: 0 0 20px #fbbf24, 0 0 30px #fbbf24; }
+        }
+
+        /* Card Styles */
+        .game-card {
+            transition: transform 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #10b981;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s;
+        }
+
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-break {
+                page-break-before: always;
+            }
+            .bg-slate-900, .bg-slate-800, .bg-gradient-to-br, .bg-gradient-to-b {
+                background-color: white !important;
+                background-image: none !important;
+                border: 1px solid #ccc;
+                color: black !important;
+            }
+            .text-white, .text-slate-300, .text-slate-400, .text-purple-300, .text-blue-300, .text-yellow-100 {
+                color: black !important;
+            }
+            .neon-text {
+                text-shadow: none;
+                color: black !important;
+                -webkit-text-fill-color: black;
+            }
+            .ssr-glow {
+                box-shadow: none;
+                border: 2px solid black;
+                animation: none;
+            }
+            /* Explicitly fix icon colors for print */
+            .fa-solid {
+                color: black !important;
+            }
+            /* Hide decorative backgrounds */
+            .absolute {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex flex-col items-center">
+
+    <!-- Navbar / Header -->
+    <header class="w-full bg-slate-800/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-700 shadow-lg no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-film text-blue-500 text-xl"></i>
+                <span class="font-bold text-lg tracking-wider hidden md:inline">總導演室發行</span>
+                <span class="font-bold text-lg tracking-wider md:hidden">新手攻略</span>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="copyToClipboard()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-full text-sm font-bold transition flex items-center gap-2 shadow-lg border border-indigo-500/50">
+                    <i class="fa-solid fa-copy"></i> <span class="hidden md:inline">複製文字</span>
+                </button>
+                <button onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-full text-sm font-bold transition flex items-center gap-2 border border-slate-600">
+                    <i class="fa-solid fa-print"></i> <span class="hidden md:inline">列印</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl p-6 md:p-10 space-y-12">
+
+        <!-- Cover Section -->
+        <section class="text-center py-10 border-b border-slate-700 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-blue-500/5 blur-[100px] -z-10"></div>
+            <div class="inline-block bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-widest uppercase shadow-lg shadow-blue-500/30">
+                New Player Speed-Run Guide
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 mb-4 neon-text">
+                新手玩家速通攻略本
+            </h1>
+            <h2 class="text-xl md:text-2xl text-slate-300 font-light mb-8">
+                大台南南區影視宇宙：從 <span class="text-blue-400 font-bold">R 卡新手</span> 到 <span class="text-yellow-400 font-bold">SSR 傳說</span> 的晉級之路
+            </h2>
+            <div class="flex justify-center gap-4 text-sm text-slate-400">
+                <span><i class="fa-solid fa-gamepad mr-2 text-blue-500"></i>Ver 1.0</span>
+                <span><i class="fa-solid fa-user-shield mr-2 text-green-500"></i>官方認證</span>
+            </div>
+        </section>
+
+        <!-- Lv.0 Tutorial Start -->
+        <section class="relative">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="bg-blue-600 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold shadow-lg shadow-blue-500/50 text-white">
+                    Lv.0
+                </div>
+                <h3 class="text-2xl font-bold text-white">歡迎登入遊戲 (Tutorial Start)</h3>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl p-6 md:p-8 border border-slate-700 shadow-xl">
+                <p class="mb-6 text-lg leading-relaxed text-slate-300">
+                    嘿，新夥伴！歡迎加入這場全台南最刺激的商務實境遊戲。<br>
+                    看看你手上的卡牌。現在的你，拿著一張全彩的 <strong class="text-blue-400">【R 卡 (Rare) 正式會員】</strong>。
+                </p>
+
+                <div class="flex flex-col md:flex-row gap-8 items-center justify-center my-8">
+                    <!-- R Card Visualization -->
+                    <div class="game-card w-64 h-96 bg-gradient-to-b from-slate-700 to-slate-900 rounded-xl border-4 border-blue-500/50 relative overflow-hidden shadow-2xl flex flex-col p-4">
+                        <div class="absolute top-2 left-2 text-blue-400 font-black text-2xl">R</div>
+                        <div class="w-full h-40 bg-slate-600 rounded mb-4 flex items-center justify-center">
+                            <i class="fa-solid fa-user text-4xl text-slate-400"></i>
+                        </div>
+                        <h4 class="text-center font-bold text-xl mb-2 text-white">正式會員</h4>
+                        <p class="text-center text-xs text-slate-400 mb-4">潛力配角</p>
+                        <div class="mt-auto space-y-2">
+                            <div class="h-2 bg-slate-600 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-500 w-1/4"></div>
+                            </div>
+                            <p class="text-xs text-center text-slate-400">等級：初出茅廬</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center md:text-left">
+                        <i class="fa-solid fa-arrow-right text-3xl text-slate-500 hidden md:block"></i>
+                        <i class="fa-solid fa-arrow-down text-3xl text-slate-500 block md:hidden"></i>
+                    </div>
+
+                    <!-- SSR Card Visualization -->
+                    <div class="game-card w-64 h-96 bg-gradient-to-b from-yellow-900 to-slate-900 rounded-xl border-4 border-yellow-500 relative overflow-hidden shadow-2xl ssr-glow flex flex-col p-4">
+                        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-tr from-transparent via-yellow-400/10 to-transparent"></div>
+                        <div class="absolute top-2 left-2 text-yellow-400 font-black text-2xl drop-shadow-md">SSR</div>
+                        <div class="absolute top-2 right-2 text-yellow-400"><i class="fa-solid fa-gem"></i></div>
+                        <div class="w-full h-40 bg-yellow-900/50 rounded mb-4 flex items-center justify-center border border-yellow-500/30">
+                            <i class="fa-solid fa-crown text-4xl text-yellow-400"></i>
+                        </div>
+                        <h4 class="text-center font-bold text-xl mb-2 text-yellow-100">金質獎章會員</h4>
+                        <p class="text-center text-xs text-yellow-200/70 mb-4">傳說領銜主演</p>
+                        <div class="mt-auto space-y-2 relative z-10">
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden border border-yellow-600">
+                                <div class="h-full bg-yellow-500 w-full"></div>
+                            </div>
+                            <p class="text-xs text-center text-yellow-400">等級：全服通緝(搶著合作)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-900/30 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                    <h5 class="font-bold text-blue-300 mb-1"><i class="fa-solid fa-scroll mr-2"></i>主線任務</h5>
+                    <p class="text-sm text-slate-300">把這張卡牌練到發光，鑲上鑽石，進化成傳說中的 【SSR 卡】，讓全台南的老闆都搶著跟你組隊。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 1 -->
+        <section class="print-break">
+            <div class="flex items-center gap-4 mb-6 mt-12">
+                <div class="bg-green-600 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold shadow-lg shadow-green-500/50 text-white">
+                    01
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white">第一階段：新手村試煉</h3>
+                    <p class="text-green-400 text-sm">目標：升級 SR 菁英卡 (Green Light)</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Strategy 1 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-green-500 transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-lg text-white">攻略 1：每日登入獎勵</h4>
+                        <i class="fa-solid fa-calendar-check text-green-500 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2">每週例會就是「伺服器維修更新」，你必須準時上線。</p>
+                    <div class="space-y-2 mt-4 text-sm">
+                        <div class="flex items-start gap-2 text-red-400">
+                            <i class="fa-solid fa-xmark mt-1"></i>
+                            <span>誤區：「我有到就好。」</span>
+                        </div>
+                        <div class="flex items-start gap-2 text-green-400">
+                            <i class="fa-solid fa-check mt-1"></i>
+                            <span>正確：提早到場「跑圖」（社交），遲到直接扣經驗值。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy 2 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-green-500 transition duration-300">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-lg text-white">攻略 2：解鎖支線劇情 (1-2-1)</h4>
+                        <i class="fa-solid fa-comments text-green-500 text-xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-2">這是你跟其他玩家建立「羈絆」的唯一途徑。</p>
+                    <div class="bg-slate-900 p-3 rounded mt-3 text-sm space-y-2 border border-slate-700">
+                        <p><strong class="text-white">帶劇本 (GAINS)：</strong> 沒劇本注定是爛片。</p>
+                        <p><strong class="text-white">面試心態：</strong> 你是在面試免費業務員。</p>
+                        <p><strong class="text-white">留下作業：</strong> 「這週我能幫你留意誰？」</p>
+                    </div>
+                </div>
+
+                 <!-- Strategy 3 -->
+                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-green-500 transition duration-300 md:col-span-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-bold text-lg text-white">攻略 3：新手禮包與技能書 (MSP)</h4>
+                        <i class="fa-solid fa-book-open text-green-500 text-xl"></i>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="flex-1">
+                            <p class="text-sm text-slate-400">遊戲官方提供的免費技能書，不讀就上戰場是送死。盡快完成 MSP 培訓，獲得「系統語言」Buff，才聽得懂行話。</p>
+                        </div>
+                        <button class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded text-sm font-bold no-print w-full md:w-auto">
+                            <i class="fa-solid fa-link mr-1"></i> 去上課
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 2 -->
+        <section class="print-break">
+            <div class="flex items-center gap-4 mb-6 mt-12">
+                <div class="bg-purple-600 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold shadow-lg shadow-purple-500/50 text-white">
+                    02
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white">第二階段：進階戰場</h3>
+                    <p class="text-purple-400 text-sm">目標：進化 SSR 傳說卡 (Gold/PT)</p>
+                </div>
+            </div>
+
+            <!-- Strategy 4 -->
+            <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden mb-6">
+                <div class="p-6 border-b border-slate-700 flex justify-between items-center">
+                    <h4 class="font-bold text-lg text-white">攻略 4：開啟「星探模式」 (N 卡招募)</h4>
+                    <span class="bg-slate-700 text-white text-xs px-2 py-1 rounded">獲得鑽石途徑</span>
+                </div>
+                <div class="p-6 flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-32 h-44 bg-gray-700 rounded-lg border-2 border-dashed border-gray-500 flex flex-col items-center justify-center opacity-70">
+                        <span class="text-4xl text-gray-500 mb-2">?</span>
+                        <span class="text-xs text-gray-400">N Card</span>
+                        <span class="text-xs text-gray-400">(未解鎖)</span>
+                    </div>
+                    <div class="flex-1">
+                        <h5 class="font-bold text-purple-300 mb-2">正確打法：</h5>
+                        <p class="text-sm text-slate-300 mb-4">別當推銷員！遇到厲害老闆，告訴他：「你在我們的宇宙裡數值很高，但卡片是暗的。下週二要不要來看看怎麼把它點亮？」</p>
+                        <div class="bg-purple-900/30 p-2 rounded text-xs text-purple-200">
+                            <i class="fa-solid fa-trophy mr-1"></i> 集滿 6 張 N 卡轉正，獲得第一顆鑽石！
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strategy 5 -->
+            <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+                <div class="p-6 border-b border-slate-700 flex justify-between items-center">
+                    <h4 class="font-bold text-lg text-white">攻略 5：尋找你的「復仇者聯盟」 (組建 PT)</h4>
+                    <i class="fa-solid fa-users-viewfinder text-purple-500"></i>
+                </div>
+                <div class="p-6">
+                    <p class="text-slate-400 text-sm mb-4">停止單打獨鬥。找到跟你服務「同一群客戶」的隊友，觸發「羈絆加成」。</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-slate-900 p-3 rounded border border-slate-600">
+                            <i class="fa-solid fa-house text-2xl text-blue-400 mb-2"></i>
+                            <div class="text-xs font-bold text-slate-300">賣房子</div>
+                        </div>
+                        <div class="flex items-center justify-center text-slate-500">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-600">
+                            <i class="fa-solid fa-couch text-2xl text-orange-400 mb-2"></i>
+                            <div class="text-xs font-bold text-slate-300">賣家具</div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-600">
+                            <i class="fa-solid fa-paint-roller text-2xl text-pink-400 mb-2"></i>
+                            <div class="text-xs font-bold text-slate-300">做裝潢</div>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-center text-sm font-bold text-white">
+                        = 引薦不再是「拜託來的」，而是「自然發生的」。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Phase 3 -->
+        <section class="print-break">
+             <div class="flex items-center gap-4 mb-6 mt-12">
+                <div class="bg-yellow-600 w-12 h-12 rounded-lg flex items-center justify-center text-xl font-bold shadow-lg shadow-yellow-500/50 text-white">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white">第三階段：官方外掛與支援</h3>
+                    <p class="text-yellow-400 text-sm">Cheat Codes</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-white mb-2"><i class="fa-solid fa-robot text-blue-400 mr-2"></i>外掛 1：AI 智慧編導</h4>
+                    <p class="text-sm text-slate-400">不知道 60 秒簡報怎麼講？呼叫 AI，把資料丟進去，它會幫你寫出奧斯卡級的劇本。</p>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-xl border border-slate-700">
+                    <h4 class="font-bold text-lg text-white mb-2"><i class="fa-solid fa-user-tie text-yellow-400 mr-2"></i>外掛 2：DnA 與導師 (GM)</h4>
+                    <p class="text-sm text-slate-400">遇到 Bug 或卡關了？去找掛著 SSR 卡牌的那些人，他們存在的意義就是幫你排除障礙。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Outro -->
+        <section class="text-center py-12 mt-12 border-t border-slate-700 relative">
+            <div class="absolute inset-0 bg-blue-600/5 blur-3xl -z-10"></div>
+            <i class="fa-solid fa-flag-checkered text-5xl text-slate-600 mb-4"></i>
+            <h2 class="text-3xl font-black text-white mb-4">GAME START</h2>
+            <p class="text-slate-400 max-w-lg mx-auto mb-8">
+                這份攻略只能帶你入門，真正的傳奇要靠你自己書寫。<br>
+                這場遊戲最棒的獎勵，不是卡牌上的鑽石，<br>
+                <strong class="text-green-400 text-lg">而是你現實銀行帳戶裡增加的數字。</strong>
+            </p>
+            <div class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-yellow-500 animate-pulse">
+                ACTION! 🎬
+            </div>
+            
+            <div class="mt-12 text-xs text-slate-600">
+                &copy; 2025 大台南南區影視宇宙 總導演室發行
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast UI -->
+    <div id="toast">
+        <i class="fa-solid fa-check-circle mr-2"></i> 內容已複製！可直接在 LINE/WhatsApp 貼上
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        function copyToClipboard() {
+            // Construct the text content manually to look good in chat apps
+            const title = "📘 大台南南區影視宇宙：新手玩家速通攻略本\n副標題：從 R 卡新手到 SSR 傳說的晉級之路\n============================\n\n";
+            
+            const intro = "🎮 Lv.0 歡迎登入遊戲\n新夥伴！這是一場商務實境遊戲。你的主線任務很簡單：把手上的【R 卡 (正式會員)】進化成傳說中的【SSR 卡 (金質獎章)】！\n\n";
+            
+            const phase1 = "🔰 第一階段：新手村試煉 (目標：Green Light)\n1. 每日登入：例會要提早到，遲到扣經驗值。\n2. 解鎖支線：1-2-1 記得帶劇本 (GAINS)，這是在面試免費業務員。\n3. 新手禮包：趕快完成 MSP 培訓，才聽得懂行話。\n\n";
+            
+            const phase2 = "🚀 第二階段：進階戰場 (目標：SSR 傳說卡)\n4. 星探模式：遇到厲害老闆，邀請他來「點亮 N 卡」，集滿 6 張獲鑽石。\n5. 復仇者聯盟：找產業鏈上下游組建 Power Team，讓引薦自然發生。\n\n";
+            
+            const phase3 = "🛠️ 第三階段：官方外掛\n- AI 智慧編導：幫你寫簡報劇本。\n- 導師 (GM)：遇到卡關就找掛著金質獎章的人求救。\n\n";
+            
+            const outro = "🏁 GAME START\n遊戲最棒的獎勵，是現實銀行帳戶裡增加的數字。\n\nAction! 🎬";
+
+            const fullText = title + intro + phase1 + phase2 + phase3 + outro;
+
+            // Use fallback method for iframe compatibility
+            const el = document.createElement('textarea');
+            el.value = fullText;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast();
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
